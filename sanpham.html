@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="sidebar">
+        <h2>Quản Lý</h2>
+
+        <ul>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li class="active"><a href="sampham.html">Sản phẩm</a></li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                dangXuat();
+                return false;
+              "
+              >Đăng xuất</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div class="main">
+        <div class="header">
+          <h2>Quản lý sản phẩm</h2>
+          <span>Xin chào!</span>
+        </div>
+
+        <div class="content">
+          <div class="product-header">
+            <h2>Danh sách sản phẩm</h2>
+            <button class="btn-add" id="btnThem">+ Thêm sản phẩm</button>
+          </div>
+
+          <input
+            type="text"
+            id="timKiem"
+            placeholder="Nhập tên sản phẩm cần tìm..."
+          />
+
+          <table>
+            <thead>
+              <tr>
+                <th>Mã SP</th>
+                <th>Hình ảnh</th>
+                <th>Tên sản phẩm</th>
+                <th>Loại sản phẩm</th>
+                <th>Giá bán</th>
+                <th>Số lượng</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+
+            <tbody id="danhSachSanPham"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modalSanPham" hidden>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="tieuDeForm">Thêm sản phẩm</h2>
+          <button type="button" id="btnDong" class="btn-close">×</button>
+        </div>
+
+        <form id="formSanPham">
+          <div class="form-group">
+            <label>Mã sản phẩm</label>
+            <input
+              type="number"
+              id="maSP"
+              min="1"
+              step="1"
+              placeholder="Nhập mã sản phẩm (VD: 1, 2, 3)"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Tên sản phẩm</label>
+            <input
+              type="text"
+              id="tenSP"
+              placeholder="Nhập tên sản phẩm"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Loại sản phẩm</label>
+            <input
+              type="text"
+              id="loaiSP"
+              placeholder="Nhập loại sản phẩm"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Giá bán</label>
+              <input
+                type="number"
+                id="donGia"
+                min="1"
+                placeholder="Nhập giá bán"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Số lượng</label>
+              <input
+                type="number"
+                id="soLuong"
+                min="0"
+                step="1"
+                placeholder="Nhập số lượng"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Mô tả</label>
+            <textarea
+              id="moTa"
+              rows="3"
+              placeholder="Nhập mô tả sản phẩm"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Hình ảnh sản phẩm</label>
+            <input
+              type="file"
+              id="hinhAnh"
+              accept="image/jpeg,image/png,image/webp"
+            />
+
+            <div style="margin-top: 10px">
+              <img
+                id="anhXemTruoc"
+                src=""
+                alt="Ảnh xem trước"
+                hidden
+                style="
+                  width: 130px;
+                  height: 130px;
+                  object-fit: cover;
+                  border: 1px solid #ddd;
+                "
+              />
+            </div>
+
+            <small>Chọn ảnh JPG, PNG hoặc WEBP, tối đa 5MB.</small>
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" id="btnHuy" class="btn-cancel">Hủy</button>
+            <button type="submit" class="btn-save">Lưu sản phẩm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/kiemtradangnhap.js"></script>
+    <script src="js/dangxuat.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

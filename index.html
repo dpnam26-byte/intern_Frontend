@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang chủ - Quản lý sản phẩm</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- MENU BEN TRAI -->
+      <div class="sidebar">
+        <h2>Quản Lý</h2>
+
+        <ul>
+          <li class="active">
+            <a href="index.html">Trang chủ</a>
+          </li>
+
+          <li>
+            <a href="sanpham.html">Sản phẩm</a>
+          </li>
+
+          <li>
+            <a
+              href="#"
+              onclick="
+                dangXuat();
+                return false;
+              "
+            >
+              Đăng xuất
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- NOI DUNG CHINH -->
+      <div class="main">
+        <div class="header">
+          <h2>Chào mừng đến với trang quản lý sản phẩm</h2>
+          <span id="tenNguoiDung">Xin chào!</span>
+        </div>
+
+        <!-- THONG KE SAN PHAM -->
+        <div class="statistics">
+          <div class="card">
+            <h3>Tổng số sản phẩm</h3>
+            <p id="tongSanPham">Đang tải...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/kiemtradangnhap.js"></script>
+    <script src="js/dangxuat.js"></script>
+    <script src="js/trangchu.js"></script>
+  </body>
+</html>
